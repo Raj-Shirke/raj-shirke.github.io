@@ -33,9 +33,26 @@ h3{font-size:22px;color:var(--paper);line-height:1.32;letter-spacing:-.035em;mar
 footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px}
 @media(max-width:800px),(max-height:630px) and (min-width:801px){.layout{display:block;max-width:760px}header{position:static;height:auto;min-height:0;padding:52px 0 0}nav{display:flex;flex-wrap:wrap;gap:12px 18px;margin:26px 0}nav a:before{display:none}.links{margin:0}main{padding-top:52px}section{margin-bottom:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;z-index:3;background:linear-gradient(90deg,#479fb2,var(--mint));transform-origin:left;transform:scaleX(0);pointer-events:none}
+.project{position:relative;isolation:isolate}
+.project::before{content:"";position:absolute;inset:-10px -13px;border-radius:10px;background:#1b3047;box-shadow:inset 2px 0 var(--mint);opacity:0;z-index:-1;pointer-events:none}
+.project:focus-within::before{opacity:1}
+@media(hover:hover){.project:hover::before{opacity:1}}
+@keyframes rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ header h1,header .role,header .intro{animation:rise-in .55s cubic-bezier(.2,.65,.3,1) backwards}
+ header .role{animation-delay:.08s}header .intro{animation-delay:.16s}
+ .project::before,.project h3 a span{transition:opacity .2s ease,transform .2s ease}
+ .project h3 a span{display:inline-block}
+ .project:focus-within h3 a span{transform:translate(2px,-2px)}
+ @media(hover:hover){.project:hover h3 a span{transform:translate(2px,-2px)}}
+ main section.arriving{animation:rise-in .45s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
 </style>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"></div>
 <a class="skip" href="#content">Skip to content</a>
 <div class="layout">
 <header>
@@ -67,7 +84,11 @@ footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px}
 <script>
 const sections = [...document.querySelectorAll('main section')];
 const links = [...document.querySelectorAll('nav a')];
+const progress = document.querySelector('.reading-progress');
 function markSection() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const fraction = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
+  progress.style.transform = 'scaleX(' + fraction + ')';
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const current = atEnd ? sections.at(-1) : sections.filter(section => section.getBoundingClientRect().top < innerHeight * 0.35).at(-1) || sections[0];
   for (const link of links) {
@@ -78,6 +99,18 @@ function markSection() {
 addEventListener('scroll', markSection, { passive: true });
 addEventListener('resize', markSection);
 markSection();
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arriving');
+      observer.unobserve(entry.target);
+    }
+  });
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
+  }
+}
 </script>
 </body>
 </html>

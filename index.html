@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raj Anil Shirke · Python &amp; AI Engineering</title>
+<meta name="description" content="Raj Anil Shirke’s portfolio of Python engineering, AI evaluation and full-stack projects in Mumbai.">
+<meta name="theme-color" content="#101c31">
+<style>
+:root{color-scheme:dark;--paper:#e0e9f4;--muted:#adbbcf;--mint:#78e1ce;--line:#304058}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:radial-gradient(ellipse at 10% 20%,#172c46 0,transparent 59%),#101c31;background-attachment:fixed;color:var(--muted);font:16px/1.7 Inter,"Segoe UI",sans-serif}
+::selection{background:#286b67;color:white}
+a{color:var(--paper);text-decoration:none}a:hover,a:focus-visible{color:var(--mint)}a:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+.skip{position:fixed;top:-80px;left:16px;padding:7px 12px;background:#101c31;z-index:2}.skip:focus{top:12px}
+.layout{max-width:1240px;padding:0 clamp(24px,6vw,84px);margin:auto;display:grid;grid-template-columns:0.86fr 1.14fr;gap:clamp(40px,7vw,105px)}
+header{position:sticky;top:0;height:100svh;min-height:610px;align-self:start;display:flex;flex-direction:column;padding:clamp(60px,10vh,112px) 0 48px}
+.location,.date,nav a,h2,.tag,.links{font-family:"IBM Plex Mono",Consolas,monospace}
+.location{color:var(--mint);font-size:12px;letter-spacing:.09em;display:flex;align-items:center;gap:10px}.location:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+h1{color:var(--paper);font-size:clamp(45px,4.7vw,70px);letter-spacing:-.065em;line-height:1.03;margin:22px 0 14px}
+.role{color:var(--paper);font-size:20px;line-height:1.4;margin:0;font-weight:550}.intro{max-width:32ch;margin:18px 0 0}
+nav{display:grid;gap:10px;margin:44px 0}nav a{display:flex;align-items:center;gap:14px;width:max-content;color:var(--muted);font-size:12px;letter-spacing:.07em}
+nav a:before{content:"";width:23px;height:1px;background:var(--line);transition:width .18s}nav a[aria-current],nav a:hover{color:var(--mint)}nav a[aria-current]:before,nav a:hover:before{width:48px;background:var(--mint)}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 19px;font-size:13px}
+main{padding:clamp(60px,10vh,112px) 0 55px;min-width:0}section{margin-bottom:64px}
+h2{display:flex;align-items:center;gap:16px;color:var(--mint);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.15em;margin:0 0 22px}
+h2:after{content:"";height:1px;flex:1;background:var(--line)}p{margin:0 0 14px}strong{font-weight:550;color:var(--paper)}
+.project{margin-bottom:34px}.date{font-size:12px;letter-spacing:.045em;color:#a4b6ca}
+h3{font-size:22px;color:var(--paper);line-height:1.32;letter-spacing:-.035em;margin:6px 0 10px}h3 a span,.contact span{color:var(--mint);font-size:.85em}
+.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:11px;color:#99e9d9;background:#19363e;border-radius:30px;padding:3px 11px}
+.degree{margin-bottom:24px}.degree h3{font-size:18px}.contact{color:var(--paper);display:inline-block;border-bottom:1px solid var(--mint);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+@media(max-width:800px),(max-height:630px) and (min-width:801px){.layout{display:block;max-width:760px}header{position:static;height:auto;min-height:0;padding:52px 0 0}nav{display:flex;flex-wrap:wrap;gap:12px 18px;margin:26px 0}nav a:before{display:none}.links{margin:0}main{padding-top:52px}section{margin-bottom:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<header>
+ <div class="location">Mumbai, India</div>
+ <h1>Raj Anil Shirke</h1>
+ <p class="role">Python developer &amp; MCA student</p>
+ <p class="intro">I build tools to check AI-generated answers and backend systems that keep bookings in sync.</p>
+ <nav aria-label="Sections"><a href="#about" aria-current="location">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+ <div class="links"><a href="https://github.com/Raj-Shirke">GitHub ↗</a><a href="https://linkedin.com/in/raj-shirke-4359011a8">LinkedIn ↗</a><a href="mailto:rajshirke18@gmail.com">Email ↗</a></div>
+</header>
+<main id="content">
+ <section id="about"><h2>About</h2>
+ <p>I’m studying for a <strong>Master of Computer Applications at the University of Mumbai</strong> and looking for a junior software engineering role in AI. I work mainly with Python, REST APIs, and SQL.</p>
+ <p>As General Secretary at TIMSCDR, I coordinate events with students, faculty, and committees. I’m also a member of the UBA Committee.</p></section>
+ <section id="projects"><h2>Selected projects</h2>
+ <article class="project"><div class="date">June 2026</div><h3><a href="https://github.com/Raj-Shirke/ai-hallucination-detection">AI Hallucination Detection System <span aria-hidden="true">↗</span></a></h3>
+ <p>How reliably can we spot a factual error in a GPT response? I built a Python pipeline that combines natural language inference with embedding similarity. My scoring functions reached a <strong>precision–recall AUC of 0.923</strong> on the initial validation subsets.</p>
+ <div class="tags"><span class="tag">Python</span><span class="tag">Natural language inference</span><span class="tag">Embeddings</span></div></article>
+ <article class="project"><div class="date">November 2026</div><h3><a href="https://github.com/Raj-Shirke/BookMySeat">BookMySeat <span aria-hidden="true">↗</span></a></h3>
+ <p>I built a cinema booking platform that gives customers two minutes to complete a reservation. Atomic transactions and row-level locks keep two people from booking the same seat. Once payment is verified, the platform issues a QR ticket.</p>
+ <p>I also built a dashboard for revenue, occupancy, and cancellations across <strong>100,000+ booking records</strong>.</p>
+ <div class="tags"><span class="tag">Django REST Framework</span><span class="tag">PostgreSQL</span><span class="tag">Razorpay</span></div></article></section>
+ <section id="education"><h2>Education</h2>
+ <div class="degree"><div class="date">Expected 2027</div><h3>Master of Computer Applications</h3><p>Thakur Institute of Management Studies, Career Development &amp; Research<br>University of Mumbai · SGPI 8.56</p></div>
+ <div class="degree"><div class="date">2025</div><h3>B.Sc. in Information Technology</h3><p>M.L. Dahanukar College<br>University of Mumbai · CGPA 8.14</p></div></section>
+ <section id="contact"><h2>Contact</h2><p>Have a junior engineering opportunity or a question about one of my projects? You can reach me by email.</p><a class="contact" href="mailto:rajshirke18@gmail.com">rajshirke18@gmail.com <span aria-hidden="true">↗</span></a></section>
+ <footer><a href="#about">Back to top ↑</a></footer>
+</main></div>
+<script>
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('nav a')];
+function markSection() {
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atEnd ? sections.at(-1) : sections.filter(section => section.getBoundingClientRect().top < innerHeight * 0.35).at(-1) || sections[0];
+  for (const link of links) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', markSection, { passive: true });
+addEventListener('resize', markSection);
+markSection();
+</script>
+</body>
+</html>
